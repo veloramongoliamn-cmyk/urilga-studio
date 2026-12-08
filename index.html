@@ -45,6 +45,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{margin-left:auto;display:flex;gap:4px;align-items:center}
 .nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:8px 10px;border-radius:8px}
 .nav a.btn{color:#fff;padding:10px 16px;font-size:14px}
+[hidden]{display:none!important}
 .hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin:0 0 6px}
 .exb{position:absolute;top:14px;right:14px;z-index:3;display:none;font:800 11px var(--body);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.95);color:var(--ink);padding:6px 11px;border-radius:999px}
 .exb.on{display:block}
@@ -294,7 +295,7 @@ const SLIDES=[
   {t:'Хурим',d:'Ivory, зөөлөн алт. Романтик.',type:'Хуримын ёслол',poster:'assets/video/hurim-poster.jpg',video:'assets/video/hurim-720.mp4'},
   {t:'Төрсөн өдөр',d:'Дулаан, баяр хөөртэй.',type:'Төрсөн өдрийн үдэшлэг',poster:'assets/video/tursun-poster.jpg',video:'assets/video/tursun-720.mp4'},
   {t:'Мартын 8',d:'Хайр, гэр бүл, баяр.',type:'Мартын 8',poster:'assets/video/mart8-poster.jpg',video:'assets/video/mart8-720.mp4'},
-  {t:'Байгууллагын арга хэмжээ',d:'Premium, мэргэжлийн.',type:'Бизнес форум',poster:'assets/cover-forum.jpg',video:''}
+  {t:'Байгууллагын арга хэмжээ',d:'Premium, мэргэжлийн.',type:'Бизнес форум',poster:'assets/video/newyear-mcs-poster.jpg',video:'assets/video/newyear-mcs-720.mp4'}
 ];
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
 $('rail').innerHTML=SLIDES.map((v,i)=>`<article class="slide"><div class="vid" data-i="${i}"><img src="${v.poster}" alt="${v.t} урилга" loading="lazy">${v.video?`<button type="button" class="pbtn" data-play="${i}" aria-label="${v.t} видеог үзэх"><span>${PLAY}</span></button><div class="snd">Дуутай үзэх</div>`:'<div class="soon">Видео удахгүй орно</div>'}</div><h3>${v.t}</h3><p>${v.d}</p><div class="sbtns">${v.video?`<button type="button" class="btn line" data-play="${i}">Үзэх</button>`:''}<button type="button" class="btn dark" data-order="${i}">Захиалах</button></div></article>`).join('');
