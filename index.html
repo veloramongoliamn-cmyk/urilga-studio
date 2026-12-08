@@ -5,21 +5,22 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Урилга Студи</title>
-<meta name="description" content="Ерөөлтэй, дуутай, QR кодтой цахим урилга. Хурим, ой, төрсөн өдөр, сэвлэг үргээх ёслол, Цагаан сар, байгууллагын арга хэмжээ.">
-<meta property="og:title" content="Урилга Студи · Ерөөлтэй, дуутай цахим урилга">
-<meta property="og:description" content="Нэг холбоос, нэг QR. Ерөөл, огноо, байршил, хөтөлбөр бүгд дотроо.">
-<meta property="og:image" content="assets/video/hurim-poster.jpg">
+<meta name="description" content="QR кодтой цахим урилга. Хурим, ой, төрсөн өдөр, сэвлэг үргээх ёслол, Цагаан сар, байгууллагын арга хэмжээ. Стандарт урилга 40,000₮.">
+<meta property="og:title" content="Урилга Студи · Цахим урилга нэг QR кодонд">
+<meta property="og:description" content="Нэг холбоос, нэг QR. Огноо, байршил, хөтөлбөр бүгд дотроо.">
+<meta property="og:image" content="https://urilga-studio.vercel.app/assets/video/hurim-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23152230'/%3E%3Cpath d='M20 46V30a12 12 0 0 1 24 0v16' fill='none' stroke='%23D4879C' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&family=Unbounded:wght@600&family=Comfortaa:wght@700&family=Lora:wght@600&family=Montserrat:wght@700&display=swap">
 <style>
 /* Layout: Нүүр (онцлох видео) → 5 видео урилга (үзэх + захиалах) → онцлог → үнэ → захиалга → асуулт */
 :root{
-  --bg:#F3F5F7; --surface:#FFFFFF; --ink:#152230; --muted:#5A6878; --line:#DDE3E9;
+  --bg:#F8ECE7; --surface:#FFFFFF; --ink:#152230; --muted:#5A6878; --line:#DDE3E9;
   --sky:#2F7FA8; --rose:#D4879C; --gold:#C2902A; --deep:#13201D;
   --disp:'Cormorant Garamond',Georgia,serif; --body:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font:16px/1.6 var(--body)}
+body{background:linear-gradient(180deg,#FAEEE8 0%,#F6E8EA 50%,#F0E7F0 100%) fixed;margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color:var(--ink);font:16px/1.6 var(--body)}
 a{color:var(--sky)}
 h1,h2,h3{margin:0;text-wrap:balance;line-height:1.1}
 h2{font:600 clamp(32px,5vw,46px)/1.05 var(--disp)}
@@ -44,7 +45,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav{margin-left:auto;display:flex;gap:4px;align-items:center}
 .nav a{color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;padding:8px 10px;border-radius:8px}
 .nav a.btn{color:#fff;padding:10px 16px;font-size:14px}
-@media (max-width:620px){.nav a:not(.btn){display:none}.arrows{display:none}}
+.hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin:0 0 6px}
+.exb{position:absolute;top:14px;right:14px;z-index:3;display:none;font:800 11px var(--body);letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.95);color:var(--ink);padding:6px 11px;border-radius:999px}
+.exb.on{display:block}
+.extra{max-width:480px;margin:18px auto 0;color:var(--muted);font-size:15px;text-align:center}
+.tier .sub{margin:-6px 0 0;color:var(--muted)}
+@media (max-width:620px){.top .wrap{flex-wrap:wrap;gap:4px 8px;padding-block:8px}.nav{margin-left:0;width:100%;justify-content:space-between}.nav a{padding:6px 8px;font-size:13px}.nav a.btn{padding:8px 14px}.arrows{display:none}.hint{display:block}}
 
 /* hero */
 .hero{padding-block:48px 56px}
@@ -103,7 +109,7 @@ section.block{padding-block:72px;border-top:1px solid var(--line)}
 .sbtns .btn[disabled]{opacity:.5;cursor:default}
 
 /* prices */
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tiers{display:grid;grid-template-columns:minmax(0,480px);justify-content:center;gap:14px;align-items:start}
 .tier{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px}
 .tier.hot{border:2px solid var(--ink);box-shadow:0 24px 40px -26px rgba(20,30,40,.4)}
 .tier .nm{font:800 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
@@ -151,7 +157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <body>
 <header class="top">
   <div class="wrap g">
-    <a class="logo" href="#top"><i></i>Урилга Студи</a>
+    <a class="logo" href="#top">Урилга Студи</a>
     <nav class="nav"><a href="#jishee">Жишээ</a><a href="#une">Үнэ</a><a href="#asuult">Асуулт</a><a class="btn dark" href="#zahialah">Захиалах</a></nav>
   </div>
 </header>
@@ -160,10 +166,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap g">
     <div>
       <div class="eye">Цахим урилга</div>
-      <h1>Ерөөлтэй, <em>дуутай</em> урилга нэг QR кодонд</h1>
-      <p class="lead">Зочин тань урилгаа нээхэд эхлээд таны ерөөлийн үг дуугаар уншигдаж, зөөлөн ая эгшиглэнэ. Дараа нь огноо, байршил, хөтөлбөрөө нэг дороос харж, ирэх эсэхээ шууд мэдэгдэнэ.</p>
+      <h1><em>Цахим урилга</em> нэг QR кодонд</h1>
+      <p class="lead">Зочин тань урилгаа нээхэд огноо, байршил, хөтөлбөрөө нэг дороос харж, ирэх эсэхээ шууд мэдэгдэнэ. Тайлбар текст уншуулах, ая дуу нэмэх нь нэмэлт үйлчилгээ бөгөөд үнийг тохиролцоно.</p>
       <div class="cta"><a class="btn dark" href="#jishee">Видео урилга үзэх</a><a class="btn line" href="#zahialah">Захиалга өгөх</a></div>
-      <div class="proof"><span>15,000₮-өөс</span><span>24 цагт бэлэн</span><span>12 төрлийн загвар</span></div>
+      <div class="proof"><span>40,000₮</span><span>24 цагт бэлэн</span><span>Бүх төрлийн арга хэмжээнд</span></div>
     </div>
     <div class="harch">
       <div class="a" id="hv">
@@ -171,7 +177,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
         <button type="button" class="pbtn" id="hplay" aria-label="Урилгын танилцуулга видеог дуутай үзэх"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
         <div class="snd">Дуутай үзэх</div>
       </div>
-      <div class="tag t1"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span>Ерөөлийн дуу</div>
+      <div class="tag t1"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span>Видео урилгын жишээ</div>
       <div class="tag t2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>Нэг QR, бүх мэдээлэл</div>
     </div>
   </div>
@@ -181,8 +187,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap g">
     <div class="head"><div class="eye">Урилгад юу багтдаг вэ</div><h2>Зочин тань юу ч асуух шаардлагагүй</h2></div>
     <div class="feats">
-      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 8v4M16 8v4M4 10v1M20 10v1"/><path d="M8 19h8"/></svg><b>Ерөөлийн дуу</b><span>Арга хэмжээнд тохирсон ерөөл дуугаар уншигдаж, үгнүүд дэлгэц дээр мөр мөрөөр гарна.</span></div>
-      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><b>Зөөлөн ая</b><span>Дэвсгэр хөгжим. Зочин нэг товчоор унтрааж болно.</span></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M8 8v4M16 8v4M4 10v1M20 10v1"/><path d="M8 19h8"/></svg><b>Тайлбар текст уншуулах</b><span>Нэмэлт үйлчилгээ, үнийг тохиролцоно. Таны бичсэн текстийг дуугаар уншуулна.</span></div>
+      <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><b>Ая дуу нэмэх</b><span>Нэмэлт үйлчилгээ, үнийг тохиролцоно. Баярт тохирсон ая дууг нэмнэ.</span></div>
       <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Огноо, тоолуур</b><span>Баяр хүртэл хэдэн өдөр үлдсэнийг харуулж, календарьт нэг товчоор нэмнэ.</span></div>
       <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Газрын зураг</b><span>Байршил руу шууд хөтөлнө. Төөрөх зочин гарахгүй.</span></div>
       <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><b>Хөтөлбөр</b><span>Угтах, ёслол, зоог, үдэшлэг цагтайгаа.</span></div>
@@ -199,56 +205,54 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
       <div class="head"><div class="eye">Видео урилга</div><h2>Үзээд, таалагдвал шууд захиал</h2><p class="lead">Арга хэмжээгээ сонгоод видеог дуутай үзээрэй. Захиалах товчийг дарахад хэлбэр доор бэлэн нээгдэнэ.</p></div>
       <div class="arrows"><button type="button" id="aprev" aria-label="Өмнөх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="anext" aria-label="Дараах"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
     </div>
+    <p class="hint">Хажуу тийш гүйлгэж бусад жишээг үзнэ үү</p>
     <div class="rail" id="rail" tabindex="0" aria-label="Видео урилгын жишээнүүд"></div>
   </div>
 </section>
 
 <section class="block" id="une">
   <div class="wrap g">
-    <div class="head"><div class="eye">Үнэ</div><h2>Танд тохирох багц</h2></div>
+    <div class="head"><div class="eye">Нэг үнэ</div><h2>Үнэ</h2></div>
     <div class="tiers">
-      <div class="tier"><div class="nm">Энгийн</div><div class="pr">15,000₮</div>
-        <ul><li>Бэлэн загвар</li><li>Огноо, цаг, тоолуур</li><li>Газрын зургийн товч</li><li>QR код</li><li>1 удаа засвар</li></ul>
-        <a class="btn line" href="#zahialah" data-pkg="Энгийн">Сонгох</a></div>
-      <div class="tier hot"><span class="badge">Хамгийн их сонгогддог</span><div class="nm">Стандарт</div><div class="pr">25,000₮</div>
-        <ul><li>Энгийн багцын бүх зүйл</li><li>Ерөөлийн үг, зөөлөн ая</li><li>Нээх хөдөлгөөн</li><li>Хөтөлбөр, хувцаслалт</li><li>Ирэх эсэх мэдэгдэх</li><li>Хэвлэх QR карт</li><li>3 удаа засвар</li></ul>
-        <a class="btn dark" href="#zahialah" data-pkg="Стандарт">Сонгох</a></div>
-      <div class="tier"><div class="nm">Премиум</div><div class="pr">49,000₮</div>
-        <ul><li>Стандарт багцын бүх зүйл</li><li>Ерөөлийг дуугаар уншуулна</li><li>Таны зураг нүүрэнд</li><li>Зочин бүрт нэрээр нь урилга</li><li>Баярын дараах зургийн цомог</li><li>Яаралтай: 12 цагт</li></ul>
-        <a class="btn line" href="#zahialah" data-pkg="Премиум">Сонгох</a></div>
+      <div class="tier hot"><div class="nm">Стандарт урилга</div><div class="pr">40,000₮</div>
+        <p class="sub">Бүх төрлийн урилга энэ үнэтэй.</p>
+        <ul><li>Бэлэн загвар</li><li>Огноо, цаг, тоолуур</li><li>Газрын зургийн товч</li><li>QR код</li><li>Хөтөлбөр</li><li>Ирэх эсэх мэдэгдэх</li><li>3 удаа засвар</li></ul>
+        <a class="btn dark" href="#zahialah" data-pkg="Стандарт урилга — 40,000₮">Энэ үнээр захиалах</a></div>
     </div>
+    <p class="extra">Тусгай нэмэлт: өөрийн зураг, зочин бүрт нэрээр, яаралтай, тайлбар текст уншуулах, ая дуу нэмэх. Эдгээрийн үнийг тохиролцоно.</p>
   </div>
 </section>
 
 <section class="block" id="zahialah">
   <div class="wrap g">
-    <div class="head"><div class="eye">Захиалга</div><h2>Мэдээллээ бөглөөд илгээгээрэй</h2><p class="lead">Бөглөсний дараа "Захиалга илгээх" дарахад мессеж бэлэн болж, манай дугаар руу илгээгдэнэ.</p></div>
+    <div class="head"><div class="eye">Захиалга</div><h2>Мэдээллээ бөглөөд илгээгээрэй</h2><p class="lead">Мэдээллээ бөглөөд “Захиалгын мессеж бэлдэх” дарна. Дараа нь мессеж эсвэл Messenger-ээр илгээнэ. Заавал бөглөх: нэр, огноо, утас.</p></div>
     <div class="order">
-      <form class="form" id="oform">
-        <label class="full" for="o-type">Арга хэмжээ<select id="o-type"><option>Хуримын ёслол</option><option>Сүй тавих ёслол</option><option>Төрсөн өдрийн үдэшлэг</option><option>Хүндэтгэлийн ой</option><option>Сэвлэг үргээх ёслол</option><option>Төгсөлтийн баяр</option><option>Шинэ гэрийн найр</option><option>Цагаан сарын золголт</option><option>Шинэ жилийн үдэшлэг</option><option>Нээлтийн ёслол</option><option>Бизнес форум</option><option>Мөнгөн хурим</option><option>Бусад</option></select></label>
-        <label class="full" for="o-pkg">Багц<select id="o-pkg"><option>Стандарт</option><option>Энгийн</option><option>Премиум</option></select></label>
+      <form class="form" id="oform" novalidate>
+        <label class="full" for="o-type">Арга хэмжээ<select id="o-type"><option>Хуримын ёслол</option><option>Мартын 8</option><option>Сүй тавих ёслол</option><option>Төрсөн өдрийн үдэшлэг</option><option>Хүндэтгэлийн ой</option><option>Сэвлэг үргээх ёслол</option><option>Төгсөлтийн баяр</option><option>Шинэ гэрийн найр</option><option>Цагаан сарын золголт</option><option>Шинэ жилийн үдэшлэг</option><option>Нээлтийн ёслол</option><option>Бизнес форум</option><option>Мөнгөн хурим</option><option>Бусад</option></select></label>
+        <label class="full" for="o-pkg">Багц<select id="o-pkg"><option>Стандарт урилга — 40,000₮</option><option>Нэмэлт хүсэлттэй — үнийг тохиролцоно</option></select></label>
         <label class="full" for="o-title">Нэр (хос, ойн эзэн, компани)<input id="o-title" type="text" required placeholder="Жишээ: Тэмүүлэн & Номин"></label>
         <label for="o-date">Огноо<input id="o-date" type="date" required></label>
         <label for="o-time">Цаг<input id="o-time" type="time" value="15:00"></label>
         <label class="full" for="o-venue">Газар<input id="o-venue" type="text" placeholder="Ордон, ресторан, хаяг"></label>
         <label class="full" for="o-phone">Таны утас<input id="o-phone" type="tel" required placeholder="99xx-xxxx"></label>
         <div class="full" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
-          <button class="btn dark" type="submit">Захиалга илгээх</button><span class="ok" id="ook" role="status"></span>
+          <button class="btn dark" type="submit">Захиалгын мессеж бэлдэх</button><span class="ok" id="ook" role="status"></span>
         </div>
       </form>
       <div class="contact">
         <div class="out" id="oout" hidden>
+          <p class="note"><b>Мессеж бэлэн боллоо.</b> Доорх товчны аль нэгээр илгээж байж захиалга манайд очно.</p>
           <b>Таны захиалгын мессеж</b>
           <textarea id="omsg" readonly aria-label="Захиалгын мессеж"></textarea>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             <a class="btn dark" id="osms">Мессежээр илгээх</a>
             <button type="button" class="btn line" id="ocopy">Хуулах</button>
-            <a class="btn line" id="omsgr" target="_blank" rel="noopener" hidden>Messenger</a>
+            <a class="btn line" id="omsgr" target="_blank" rel="noopener" hidden>Messenger-ээр илгээх</a>
           </div>
         </div>
         <div class="eye">Холбогдох</div>
         <div class="ph" id="sphone"></div>
-        <p class="note">Залгах эсвэл мессеж бичих боломжтой. Зураг, ерөөлийн үгээ Messenger-ээр илгээж болно.</p>
+        <p class="note">Залгах эсвэл мессеж бичих боломжтой. Зураг, мэдээллээ Messenger-ээр илгээж болно.</p>
         <div id="ssocial" style="display:flex;gap:10px;flex-wrap:wrap"></div>
       </div>
     </div>
@@ -259,16 +263,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
   <div class="wrap g">
     <div class="head"><div class="eye">Түгээмэл асуулт</div><h2>Асуулт, хариулт</h2></div>
     <div class="faq">
-      <details open><summary>Урилга хэзээ бэлэн болох вэ?</summary><p>Мэдээллээ бүрэн илгээснээс хойш 24 цагийн дотор. Премиум багцад 12 цагт.</p></details>
+      <details open><summary>Урилга хэзээ бэлэн болох вэ?</summary><p>Мэдээллээ бүрэн илгээснээс хойш 24 цагийн дотор.</p></details>
       <details><summary>Зочид яаж нээх вэ?</summary><p>Таны илгээсэн холбоос дээр дарах эсвэл QR кодыг утасны камераар уншуулахад нээгдэнэ. Апп суулгах шаардлагагүй.</p></details>
-      <details><summary>Ерөөлийн үгээ өөрөө бичиж болох уу?</summary><p>Болно. Өөрийн ерөөлөө илгээвэл түүгээр нь хийнэ. Илгээхгүй бол арга хэмжээнд тохирсон ерөөлийг бид бичиж өгнө.</p></details>
+      <details><summary>Тайлбар текст уншуулах, ая дуу нэмэх боломжтой юу?</summary><p>Боломжтой. Энэ нь нэмэлт үйлчилгээ бөгөөд үнийг тохиролцоно.</p></details>
       <details><summary>Мэдээлэл өөрчлөгдвөл яах вэ?</summary><p>Холбоос, QR код хэвээрээ үлдэж, доторх мэдээлэл нь шинэчлэгдэнэ. Хэвлэсэн урилгаа дахин хэвлэх шаардлагагүй.</p></details>
       <details><summary>Төлбөрөө яаж төлөх вэ?</summary><p>Захиалга баталгаажсаны дараа дансаар эсвэл QPay-ээр төлнө.</p></details>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap g"><span>© Урилга Студи · Ерөөлтэй, дуутай цахим урилга</span><span id="fphone"></span></div></footer>
+<footer><div class="wrap g"><span>© Урилга Студи · Цахим урилга</span><span id="fphone"></span></div></footer>
 
 <script>
 /* ===== СТУДИЙН МЭДЭЭЛЭЛ: өөрийнхөөрөө солино ===== */
@@ -280,33 +284,34 @@ const STUDIO={
 };
 /* ================================================ */
 const $=id=>document.getElementById(id);
-$('sphone').textContent=STUDIO.phone;$('fphone').textContent=STUDIO.phone;
+const TEL='tel:'+STUDIO.phone.replace(/\D/g,'');$('sphone').innerHTML=`<a href="${TEL}">${STUDIO.phone}</a> <a class="btn line" href="${TEL}" style="padding:8px 16px;margin-left:8px">Залгах</a>`;$('fphone').innerHTML=`<a href="${TEL}">${STUDIO.phone}</a>`;
 const soc=[];if(STUDIO.facebook)soc.push(`<a class="btn line" href="${STUDIO.facebook}" target="_blank" rel="noopener">Facebook</a>`);
 if(STUDIO.instagram)soc.push(`<a class="btn line" href="${STUDIO.instagram}" target="_blank" rel="noopener">Instagram</a>`);$('ssocial').innerHTML=soc.join('');
 
 /* видео урилгууд: video-д файлын замыг бичихэд "Үзэх" товч идэвхжинэ */
 const SLIDES=[
+  {t:'Цагаан сар',d:'Уламжлал, дулаан, золголт.',type:'Цагаан сарын золголт',poster:'assets/video/tsagaan-poster.jpg',video:'assets/video/tsagaan-720.mp4'},
   {t:'Хурим',d:'Ivory, зөөлөн алт. Романтик.',type:'Хуримын ёслол',poster:'assets/video/hurim-poster.jpg',video:'assets/video/hurim-720.mp4'},
   {t:'Төрсөн өдөр',d:'Дулаан, баяр хөөртэй.',type:'Төрсөн өдрийн үдэшлэг',poster:'assets/video/tursun-poster.jpg',video:'assets/video/tursun-720.mp4'},
-  {t:'Мартын 8',d:'Хайр, гэр бүл, баяр.',type:'Эмэгтэйчүүдийн баяр',poster:'assets/video/mart8-poster.jpg',video:'assets/video/mart8-720.mp4'},
-  {t:'Цагаан сар',d:'Уламжлал, дулаан, золголт.',type:'Сар шинийн золголт',poster:'assets/video/tsagaan-poster.jpg',video:'assets/video/tsagaan-720.mp4'},
+  {t:'Мартын 8',d:'Хайр, гэр бүл, баяр.',type:'Мартын 8',poster:'assets/video/mart8-poster.jpg',video:'assets/video/mart8-720.mp4'},
   {t:'Байгууллагын арга хэмжээ',d:'Premium, мэргэжлийн.',type:'Бизнес форум',poster:'assets/cover-forum.jpg',video:''}
 ];
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-$('rail').innerHTML=SLIDES.map((v,i)=>`<article class="slide"><div class="vid" data-i="${i}"><img src="${v.poster}" alt="${v.t} урилга" loading="lazy">${v.video?`<button type="button" class="pbtn" data-play="${i}" aria-label="${v.t} видеог үзэх"><span>${PLAY}</span></button><div class="snd">Дуутай үзэх</div>`:'<div class="soon">Видео бэлтгэгдэж байна</div>'}</div><h3>${v.t}</h3><p>${v.d}</p><div class="sbtns">${v.video?`<button type="button" class="btn line" data-play="${i}">Үзэх</button>`:'<button type="button" class="btn line" disabled>Тун удахгүй</button>'}<button type="button" class="btn dark" data-order="${i}">Захиалах</button></div></article>`).join('');
+$('rail').innerHTML=SLIDES.map((v,i)=>`<article class="slide"><div class="vid" data-i="${i}"><img src="${v.poster}" alt="${v.t} урилга" loading="lazy">${v.video?`<button type="button" class="pbtn" data-play="${i}" aria-label="${v.t} видеог үзэх"><span>${PLAY}</span></button><div class="snd">Дуутай үзэх</div>`:'<div class="soon">Видео удахгүй орно</div>'}</div><h3>${v.t}</h3><p>${v.d}</p><div class="sbtns">${v.video?`<button type="button" class="btn line" data-play="${i}">Үзэх</button>`:''}<button type="button" class="btn dark" data-order="${i}">Захиалах</button></div></article>`).join('');
 
 let playing=null;
 function stopAll(){if(playing){playing.pause();playing=null}}
-function mount(box,src,poster){
+function mount(box,src,poster,ex){
   stopAll();
   let v=box.querySelector('video');
   if(!v){v=document.createElement('video');v.playsInline=true;v.controls=true;v.preload='auto';v.poster=poster;v.src=src;
-    box.appendChild(v);box.querySelectorAll('.pbtn,.snd').forEach(n=>n.remove())}
+    box.appendChild(v);box.querySelectorAll('.pbtn,.snd').forEach(n=>n.remove());
+    if(ex){const b=document.createElement('div');b.className='exb';b.textContent='Жишээ';box.appendChild(b);v.addEventListener('timeupdate',()=>{b.classList.toggle('on',v.duration>0&&v.duration-v.currentTime<8)})}}
   v.muted=false;v.play().catch(()=>{});playing=v;
 }
 $('rail').addEventListener('click',e=>{
   const p=e.target.closest('[data-play]');
-  if(p){const i=+p.dataset.play;mount(document.querySelector(`.vid[data-i="${i}"]`),SLIDES[i].video,SLIDES[i].poster);return}
+  if(p){const i=+p.dataset.play;mount(document.querySelector(`.vid[data-i="${i}"]`),SLIDES[i].video,SLIDES[i].poster,true);return}
   const o=e.target.closest('[data-order]');
   if(o){stopAll();$('o-type').value=SLIDES[+o.dataset.order].type;$('zahialah').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('o-title').focus({preventScroll:true}),600)}
 });
@@ -321,6 +326,8 @@ document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()
 /* захиалга */
 $('oform').addEventListener('submit',e=>{e.preventDefault();
   const v=id=>$(id).value.trim();
+  const miss=[['o-title','нэр'],['o-date','огноо'],['o-phone','утас']].filter(x=>!v(x[0]));
+  if(miss.length){$('ook').textContent='Дутуу талбар: '+miss.map(x=>x[1]).join(', ');$(miss[0][0]).focus();return}
   const txt=`Сайн байна уу, урилга захиалъя.\nАрга хэмжээ: ${v('o-type')}\nБагц: ${v('o-pkg')}\nНэр: ${v('o-title')}\nОгноо: ${v('o-date').replace(/-/g,'.')} ${v('o-time')}\nГазар: ${v('o-venue')||'-'}\nМиний утас: ${v('o-phone')}`;
   $('omsg').value=txt;$('oout').hidden=false;
   const num=STUDIO.phone.replace(/\D/g,'');
