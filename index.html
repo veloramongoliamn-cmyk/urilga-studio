@@ -167,8 +167,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <div class="harch">
       <div class="a" id="hv">
-        <img src="assets/video/newyear-mcs-poster.jpg" alt="Шинэ жилийн cinematic урилгын видео" width="720" height="1280" fetchpriority="high">
-        <button type="button" class="pbtn" id="hplay" aria-label="Шинэ жилийн урилгын видеог дуутай үзэх"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+        <img src="assets/video/zar-poster.jpg" alt="Цахим урилгын танилцуулга видео" width="720" height="1280" fetchpriority="high">
+        <button type="button" class="pbtn" id="hplay" aria-label="Урилгын танилцуулга видеог дуутай үзэх"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
         <div class="snd">Дуутай үзэх</div>
       </div>
       <div class="tag t1"><span class="wave"><b></b><b></b><b></b><b></b><b></b></span>Ерөөлийн дуу</div>
@@ -310,7 +310,7 @@ $('rail').addEventListener('click',e=>{
   const o=e.target.closest('[data-order]');
   if(o){stopAll();$('o-type').value=SLIDES[+o.dataset.order].type;$('zahialah').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('o-title').focus({preventScroll:true}),600)}
 });
-$('hplay').addEventListener('click',()=>mount($('hv'),'assets/video/newyear-mcs-720.mp4','assets/video/newyear-mcs-poster.jpg'));
+$('hplay').addEventListener('click',()=>mount($('hv'),'assets/video/zar-720.mp4','assets/video/zar-poster.jpg'));
 const step=()=>{const s=$('rail').querySelector('.slide');return (s?s.getBoundingClientRect().width:250)+18};
 $('aprev').addEventListener('click',()=>$('rail').scrollBy({left:-step(),behavior:'smooth'}));
 $('anext').addEventListener('click',()=>$('rail').scrollBy({left:step(),behavior:'smooth'}));
