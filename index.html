@@ -51,7 +51,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .exb.on{display:block}
 .extra{max-width:480px;margin:18px auto 0;color:var(--muted);font-size:15px;text-align:center}
 .tier .sub{margin:-6px 0 0;color:var(--muted)}
-@media (max-width:620px){.top .wrap{flex-wrap:wrap;gap:4px 8px;padding-block:8px}.nav{margin-left:0;width:100%;justify-content:space-between}.nav a{padding:6px 8px;font-size:13px}.nav a.btn{padding:8px 14px}.arrows{display:none}.hint{display:block}}
+@media (max-width:620px){.top .wrap{flex-wrap:wrap;gap:4px 8px;padding-block:8px}.nav{margin-left:0;width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:2px}.nav a{padding:6px 8px;font-size:13px}.nav a.btn{padding:8px 14px}.arrows{display:none}.hint{display:block}}
 
 /* hero */
 .hero{padding-block:48px 56px}
@@ -84,6 +84,15 @@ section.block{padding-block:72px;border-top:1px solid var(--line)}
 .feat b{font:700 15px var(--body)}
 .feat span{color:var(--muted);font-size:14px;line-height:1.5}
 .feat svg{width:22px;height:22px;color:var(--sky)}
+.ecards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;text-decoration:none;color:var(--ink);align-content:start}
+.ecard:hover{border-color:var(--ink)}
+.ecard b{font:700 18px var(--body)}
+.ecard .note{color:var(--muted);font-size:14px;line-height:1.5}
+.ecard .go{font:800 14px var(--body);color:var(--sky)}
+#songuul{scroll-margin-top:72px}
+#songuul .cta{margin-top:22px}
+@media (max-width:620px){#songuul{scroll-margin-top:132px}}
 
 /* video carousel */
 .chead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
@@ -147,6 +156,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 @media (max-width:900px){
   .hero .wrap,.order{grid-template-columns:1fr}
   .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ecards{grid-template-columns:1fr}
   .tiers{grid-template-columns:1fr}
   .harch{margin-top:10px}
 }
@@ -159,7 +169,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <header class="top">
   <div class="wrap g">
     <a class="logo" href="#top">Урилга Студи</a>
-    <nav class="nav"><a href="#jishee">Жишээ</a><a href="#une">Үнэ</a><a href="#asuult">Асуулт</a><a class="btn dark" href="#zahialah">Захиалах</a></nav>
+    <nav class="nav"><a href="#jishee">Жишээ</a><a href="#songuul">Сонгуулийн урилга</a><a href="#une">Үнэ</a><a href="#asuult">Асуулт</a><a class="btn dark" href="#zahialah">Захиалах</a></nav>
   </div>
 </header>
 
@@ -208,6 +218,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
     </div>
     <p class="hint">Хажуу тийш гүйлгэж бусад жишээг үзнэ үү</p>
     <div class="rail" id="rail" tabindex="0" aria-label="Видео урилгын жишээнүүд"></div>
+  </div>
+</section>
+
+<section class="block" id="songuul">
+  <div class="wrap g">
+    <div class="head">
+      <div class="eye">Сонгууль 2027</div>
+      <h2>Сонгуулийн урилга</h2>
+      <p class="lead">Нэр дэвшигчийн сонгогчидтой уулзах уулзалтын урилга хийнэ. Нэр дэвшигчийн өөрийн нэр, зураг, мөрийн хөтөлбөр, уулзалтын хөтөлбөр, тоолуур болон ирэх эсэхээ мэдэгдэх маягт багтана. 24 цагт бэлэн.</p>
+    </div>
+    <div class="ecards">
+      <a class="ecard" href="samples/election-formal/">
+        <b>Албан ёсны загвар</b>
+        <span class="note">Жишээ, бүх мэдээлэл зохиомол</span>
+        <span class="go">Үзэх</span>
+      </a>
+      <a class="ecard" href="samples/election-modern/">
+        <b>Орчин үеийн загвар</b>
+        <span class="note">Жишээ, бүх мэдээлэл зохиомол</span>
+        <span class="go">Үзэх</span>
+      </a>
+    </div>
+    <div class="cta">
+      <a class="btn dark" href="#zahialah">Захиалга өгөх</a>
+      <a class="btn line" href="tel:91444989">9144-4989</a>
+    </div>
   </div>
 </section>
 
